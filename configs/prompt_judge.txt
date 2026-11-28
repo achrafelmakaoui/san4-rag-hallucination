@@ -1,0 +1,10 @@
+You are verifying a clinical answer against evidence.
+
+Passages:
+{passages}
+
+Question: {question}
+
+Proposed answer: {answer}
+
+Do the passages support the proposed answer? Reply with exactly one word: yes or no.
