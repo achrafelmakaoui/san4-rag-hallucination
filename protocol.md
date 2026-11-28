@@ -136,4 +136,4 @@ For each detector, collect false negatives and false positives on the annotated 
 
 | Date | Change | Reason |
 |------|--------|--------|
-| | | |
+| 2026-11-28 | Pinned NLI revision `6f5cf0a2b59cabb106aca4c287eed12e357e90eb` in `configs/detectors.json` | Same weights as used on dev; pin was omitted from the tagged commit; no test result existed yet |
