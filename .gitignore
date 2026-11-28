@@ -8,3 +8,4 @@ data/processed/
 *.faiss
 .env
 *:Zone.Identifier
+results/samples_*.jsonl

@@ -1,0 +1,10 @@
+{
+  "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "nli_revision": null,
+  "n_values": [3, 5, 10],
+  "main_n": 5,
+  "bootstrap_resamples": 1000,
+  "equivalence_margin": 0.03,
+  "cv_folds": 5,
+  "cv_seed": 0
+}
