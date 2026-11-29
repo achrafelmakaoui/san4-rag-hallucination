@@ -1,0 +1,15 @@
+seeds [0, 1, 2]: share of 'maybe' answers 36.2%; of those, y_any=1 in 89.1% of cases
+committed answers (yes/no): 255 per seed, wrong yes/no rate 22.2%
+
+  detector                           AUROC vs hedge (maybe)   AUROC vs wrong yes/no (committed only)
+  B1a -mean logprob                0.822 ± 0.006            0.582 ± 0.029
+  B1b -min logprob                 0.759 ± 0.017            0.536 ± 0.032
+  B1c -answer-token logprob        0.714 ± 0.007            0.629 ± 0.021
+  D1 semantic entropy              0.668 ± 0.023            0.571 ± 0.035
+  D1b label entropy                0.566 ± 0.016            0.544 ± 0.032
+  D2 self-consistency              0.566 ± 0.016            0.544 ± 0.032
+  D3a evidence NLI unsupported     0.565 ± 0.016            0.552 ± 0.012
+  D3b evidence NLI contradiction   0.396 ± 0.026            0.473 ± 0.024
+  D3c evidence LLM judge           0.687 ± 0.028            0.596 ± 0.011
+
+Post-hoc analysis; point estimates only (no CI). Learned detectors (B0, D4) omitted.
