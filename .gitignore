@@ -9,3 +9,4 @@ data/processed/
 .env
 *:Zone.Identifier
 results/samples_*.jsonl
+*:Zone.Identifier

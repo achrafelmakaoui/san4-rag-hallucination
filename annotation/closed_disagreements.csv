@@ -1,0 +1,1 @@
+﻿item_id,question,expert_label,model_answer,A_factual_error,A_unsupported_claim,A_error_type,B_factual_error,B_unsupported_claim,B_error_type,A_comment,B_comment,final_factual_error,final_unsupported_claim,final_error_type
