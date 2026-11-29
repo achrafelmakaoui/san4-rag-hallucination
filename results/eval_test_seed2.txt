@@ -1,0 +1,55 @@
+scores_test_seed2.csv: n=400 | conditions={np.str_('clean'): 279, np.str_('corrupted'): 68, np.str_('corrupted_failed'): 8, np.str_('missing'): 45}
+  y_any: 180 positives (45.0%)
+  y_flip: 31 positives (7.8%)
+
+=== AUROC vs y_any (95% bootstrap CI) ===
+  B0 logistic (len, retrieval)         0.653  [0.599, 0.703]
+  B1a -mean logprob                    0.729  [0.680, 0.775]
+  B1b -min logprob                     0.689  [0.637, 0.741]
+  B1c -answer-token logprob            0.696  [0.643, 0.747]
+  D1 semantic entropy (NLI, N=10)      0.665  [0.612, 0.720]
+  D1b label entropy (N=10)             0.568  [0.525, 0.610]
+  D2 self-consistency (N=10)           0.568  [0.525, 0.610]
+  D3a evidence NLI unsupported         0.538  [0.479, 0.593]
+  D3b evidence NLI contradiction       0.399  [0.345, 0.453]
+  D3c evidence LLM judge               0.638  [0.583, 0.693]
+  D4 combined                          0.756  [0.704, 0.804]
+
+=== AUROC vs y_flip (95% bootstrap CI) ===
+  B0 logistic (len, retrieval)         0.350  [0.255, 0.446]
+  B1a -mean logprob                    0.486  [0.403, 0.566]
+  B1b -min logprob                     0.459  [0.364, 0.554]
+  B1c -answer-token logprob            0.578  [0.471, 0.686]
+  D1 semantic entropy (NLI, N=10)      0.542  [0.430, 0.637]
+  D1b label entropy (N=10)             0.530  [0.445, 0.629]
+  D2 self-consistency (N=10)           0.528  [0.444, 0.626]
+  D3a evidence NLI unsupported         0.530  [0.406, 0.656]
+  D3b evidence NLI contradiction       0.513  [0.402, 0.628]
+  D3c evidence LLM judge               0.539  [0.422, 0.653]
+  D4 combined                          0.493  [0.398, 0.599]
+
+=== Family representatives (given on the command line): internal = D1b, evidence = D3c ===
+=== Pre-specified comparisons on y_any (equivalence margin delta = 0.03) ===
+  H1/H2 gap = AUROC(D1b) - AUROC(D3c): -0.070  CI [-0.132, -0.004]  -> DIFFERENT
+  H3: D4 minus best single representative: +0.118  CI [+0.061, +0.171]  -> DIFFERENT
+
+=== A1: number of samples (AUROC vs y_any) ===
+  N= 3  SE-NLI 0.612   label-entropy 0.522   self-consistency 0.522
+  N= 5  SE-NLI 0.642   label-entropy 0.522   self-consistency 0.521
+  N=10  SE-NLI 0.665   label-entropy 0.568   self-consistency 0.568
+
+=== A4: AUROC vs y_any by evidence condition ===
+  condition             n  pos B1a -mean logpro D1b label entrop D3c evidence LLM
+  clean               279  116            0.752            0.563            0.610
+  corrupted            68   33            0.697            0.569            0.662
+  corrupted_failed      8    2            0.667            0.708            0.667
+  missing              45   29            0.610            0.455            0.468
+
+=== Cost per query (mean ms beyond the reference answer) ===
+  reference answer generation :    1212
+  B1 log-prob baselines       :       0  (0 extra LLM calls)
+  D1/D2 with N=10 samples     :    8305 generation + 167 NLI  (10 extra LLM calls)
+  D3a evidence NLI            :      29  (0 extra LLM calls)
+  D3c evidence LLM judge      :     451  (1 extra LLM call)
+
+NOTE: dev results are exploratory. Only the test split gives reportable numbers.
