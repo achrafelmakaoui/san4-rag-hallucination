@@ -1,0 +1,66 @@
+Test aggregation: seeds=[0, 1, 2], 400 questions per seed, 1000 bootstrap resamples over questions
+Representatives (fixed from dev): internal=D1b, evidence=D3c
+
+=== y_any: AUROC mean ± std over seeds [95% bootstrap CI over questions] ===  (185 positives/seed on avg)
+  B0 logistic (len, retrieval)           0.636 ± 0.015   [0.591, 0.681]
+  B1a -mean logprob                      0.729 ± 0.007   [0.685, 0.770]
+  B1b -min logprob                       0.679 ± 0.009   [0.632, 0.722]
+  B1c -answer-token logprob              0.698 ± 0.012   [0.652, 0.744]
+  D1 semantic entropy (NLI)              0.644 ± 0.025   [0.600, 0.689]
+  D1b label entropy                      0.565 ± 0.025   [0.530, 0.602]
+  D2 self-consistency                    0.565 ± 0.025   [0.530, 0.602]
+  D3a evidence NLI unsupported           0.552 ± 0.014   [0.502, 0.601]
+  D3b evidence NLI contradiction         0.410 ± 0.010   [0.360, 0.462]
+  D3c evidence LLM judge                 0.665 ± 0.024   [0.614, 0.715]
+  D4 internal+evidence                   0.775 ± 0.021   [0.732, 0.816]
+  A6 internal only (D1,D1b,D2)           0.647 ± 0.051   [0.607, 0.690]
+  A6 evidence only (D3a,D3b,D3c)         0.731 ± 0.017   [0.682, 0.777]
+  A6 log-prob only (B1a,B1b,B1c)         0.723 ± 0.016   [0.683, 0.766]
+  A6 D4 + log-probs                      0.794 ± 0.017   [0.752, 0.834]
+
+=== y_flip: AUROC mean ± std over seeds [95% bootstrap CI over questions] ===  (28 positives/seed on avg)
+  B0 logistic (len, retrieval)           0.434 ± 0.113   [0.365, 0.503]
+  B1a -mean logprob                      0.456 ± 0.031   [0.389, 0.527]
+  B1b -min logprob                       0.443 ± 0.028   [0.368, 0.520]
+  B1c -answer-token logprob              0.588 ± 0.015   [0.499, 0.685]
+  D1 semantic entropy (NLI)              0.502 ± 0.035   [0.417, 0.580]
+  D1b label entropy                      0.532 ± 0.027   [0.460, 0.618]
+  D2 self-consistency                    0.530 ± 0.026   [0.459, 0.614]
+  D3a evidence NLI unsupported           0.528 ± 0.008   [0.423, 0.631]
+  D3b evidence NLI contradiction         0.489 ± 0.054   [0.399, 0.586]
+  D3c evidence LLM judge                 0.566 ± 0.027   [0.470, 0.668]
+  D4 internal+evidence                   0.536 ± 0.049   [0.446, 0.623]
+  A6 internal only (D1,D1b,D2)           0.449 ± 0.062   [0.367, 0.529]
+  A6 evidence only (D3a,D3b,D3c)         0.549 ± 0.046   [0.458, 0.647]
+  A6 log-prob only (B1a,B1b,B1c)         0.540 ± 0.026   [0.455, 0.633]
+  A6 D4 + log-probs                      0.577 ± 0.009   [0.490, 0.659]
+
+=== Pre-specified comparisons on y_any (delta = 0.03) ===
+  H1/H2  AUROC(D1b) - AUROC(D3c): -0.100  CI [-0.159, -0.041]  -> DIFFERENT   (per seed: -0.087, -0.144, -0.070)
+  H3     D4 - best single representative (D3c): +0.109  CI [+0.063, +0.154]  -> DIFFERENT   (per seed: +0.122, +0.089, +0.118)
+=== Post-hoc / exploratory comparisons (NOT pre-specified) ===
+  D1 - D3c: -0.021  CI [-0.094, +0.051]  -> INCONCLUSIVE   (per seed: -0.024, -0.066, +0.027)
+  D4 - B1a (free log-prob baseline): +0.046  CI [+0.001, +0.094]  -> DIFFERENT   (per seed: +0.062, +0.050, +0.026)
+  A6_all - D4 (do log-probs add to D4?): +0.019  CI [-0.001, +0.038]  -> INCONCLUSIVE   (per seed: +0.014, +0.021, +0.022)
+  D4 - internal-only combination: +0.128  CI [+0.083, +0.166]  -> DIFFERENT   (per seed: +0.112, +0.182, +0.090)
+  D4 - evidence-only combination: +0.044  CI [+0.016, +0.077]  -> DIFFERENT   (per seed: +0.052, +0.038, +0.043)
+
+=== A1: number of samples (AUROC vs y_any, mean ± std over seeds) ===
+  N= 3  SE-NLI 0.612±0.015   label-entropy 0.529±0.034   self-consistency 0.528±0.032
+  N= 5  SE-NLI 0.631±0.019   label-entropy 0.528±0.032   self-consistency 0.528±0.032
+  N=10  SE-NLI 0.644±0.025   label-entropy 0.565±0.025   self-consistency 0.565±0.025
+
+=== A4: AUROC vs y_any by evidence condition (mean ± std over seeds; corrupted_failed merged into clean) ===
+  condition   n/seed pos/seed          B1a          D1b          D3c           D4
+  clean          279      115  0.760±0.013  0.564±0.016  0.619±0.010  0.774±0.021
+  corrupted       79       39  0.678±0.016  0.546±0.030  0.679±0.095  0.740±0.046
+  missing         43       32  0.561±0.044  0.373±0.075  0.587±0.127  0.606±0.092
+
+=== Cost per query (mean ms beyond the reference answer; mean over seeds) ===
+  reference answer generation :    1226
+  D1/D2 (N=10 samples)         :    8420 generation + 169 NLI  (10 extra LLM calls)
+  D3a evidence NLI            :      29  (0 extra LLM calls)
+  D3c evidence LLM judge      :     453  (1 extra LLM call)   -> D1/D2 are 19x slower
+
+Note: test results. Representatives were fixed on dev before looking at test.
+figure written: results/fig_auroc_test.png
