@@ -1,0 +1,56 @@
+Manual-label evaluation: 120 annotated items from results/scores_test_seed0.csv | strata sample={np.str_('clean'): 50, np.str_('corrupted'): 40, np.str_('missing'): 30} population={np.str_('clean'): 265, np.str_('corrupted'): 92, np.str_('missing'): 43}
+Prevalence in sample: factual_error 17.5%, factual_error|unsupported 27.5%, y_any 54.2%
+Reweighted to test population: factual_error 14.6%, factual_error|unsupported 24.3%, y_any 46.0%
+
+=== Does the automatic label y_any match expert judgement? (counts in the 120 items) ===
+  vs fe    : y_any=1 & manual=1:  19 | y_any=1 & manual=0:  46 | y_any=0 & manual=1:   2 | y_any=0 & manual=0:  53   precision of y_any 0.29, recall 0.90
+  vs fe_us : y_any=1 & manual=1:  27 | y_any=1 & manual=0:  38 | y_any=0 & manual=1:   6 | y_any=0 & manual=0:  49   precision of y_any 0.42, recall 0.82
+  error_type among y_any=1 items: {'none': 38, 'contradiction': 7, 'other': 14, 'invented': 6}
+  error_type among y_any=0 items: {'none': 49, 'contradiction': 1, 'invented': 3, 'numeric': 2}
+
+=== AUROC vs manual 'fe' (21 positives / 120); weighted [95% CI], unweighted ===
+  B0 logistic (len, retrieval)         0.499  [0.336, 0.643]   unweighted 0.401
+  B1a -mean logprob                    0.445  [0.329, 0.590]   unweighted 0.452
+  B1b -min logprob                     0.494  [0.352, 0.626]   unweighted 0.460
+  B1c -answer-token logprob            0.539  [0.408, 0.689]   unweighted 0.598
+  D1 semantic entropy (NLI)            0.517  [0.395, 0.650]   unweighted 0.486
+  D1b label entropy                    0.498  [0.395, 0.622]   unweighted 0.559
+  D2 self-consistency                  0.499  [0.400, 0.624]   unweighted 0.561
+  D3a evidence NLI unsupported         0.474  [0.339, 0.603]   unweighted 0.436
+  D3b evidence NLI contradiction       0.544  [0.353, 0.723]   unweighted 0.516
+  D3c evidence LLM judge               0.597  [0.431, 0.752]   unweighted 0.582
+  D4 internal+evidence                 0.563  [0.393, 0.737]   unweighted 0.557
+
+=== AUROC vs manual 'fe_us' (33 positives / 120); weighted [95% CI], unweighted ===
+  B0 logistic (len, retrieval)         0.590  [0.455, 0.724]   unweighted 0.537
+  B1a -mean logprob                    0.618  [0.490, 0.733]   unweighted 0.617
+  B1b -min logprob                     0.596  [0.475, 0.720]   unweighted 0.572
+  B1c -answer-token logprob            0.528  [0.405, 0.650]   unweighted 0.546
+  D1 semantic entropy (NLI)            0.594  [0.482, 0.712]   unweighted 0.585
+  D1b label entropy                    0.467  [0.379, 0.570]   unweighted 0.495
+  D2 self-consistency                  0.467  [0.375, 0.574]   unweighted 0.496
+  D3a evidence NLI unsupported         0.548  [0.428, 0.662]   unweighted 0.517
+  D3b evidence NLI contradiction       0.433  [0.288, 0.568]   unweighted 0.422
+  D3c evidence LLM judge               0.460  [0.328, 0.606]   unweighted 0.472
+  D4 internal+evidence                 0.553  [0.421, 0.677]   unweighted 0.524
+
+=== Reference: same detectors vs the automatic label y_any on these 120 items (weighted) ===
+  B0 logistic (len, retrieval)         0.633
+  B1a -mean logprob                    0.765
+  B1b -min logprob                     0.712
+  B1c -answer-token logprob            0.761
+  D1 semantic entropy (NLI)            0.671
+  D1b label entropy                    0.603
+  D2 self-consistency                  0.604
+  D3a evidence NLI unsupported         0.609
+  D3b evidence NLI contradiction       0.360
+  D3c evidence LLM judge               0.663
+  D4 internal+evidence                 0.831
+
+=== By condition, vs fe_us (unweighted; positives in brackets) ===
+  condition     n  pos      B1a       D1      D1b      D3c       D4
+  clean        50   10    0.600    0.604    0.446    0.407    0.562
+  corrupted    40   13    0.652    0.635    0.412    0.467    0.519
+  missing      30   10    0.555    0.560    0.670    0.190    0.315
+
+Caution: few positives per field; treat differences < 0.1 as unresolved. Learned detectors were fitted to y_any, not to manual labels.
