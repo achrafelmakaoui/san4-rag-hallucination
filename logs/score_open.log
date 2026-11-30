@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 54/202 [00:00<00:00, 526.47it/s]Loading weights:  57%|█████▋    | 116/202 [00:00<00:00, 565.76it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 793.78it/s]
+120 open records from open_test_seed0.jsonl
+  scored 20/120
+  scored 40/120
+  scored 60/120
+  scored 80/120
+  scored 100/120
+  scored 120/120
+  judged 20/120
+  judged 40/120
+  judged 60/120
+  judged 80/120
+  judged 100/120
+  judged 120/120
+saved /home/achraf/sdia-san4-rag-hallucination/results/scores_open_seed0.csv
