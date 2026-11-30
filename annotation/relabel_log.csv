@@ -1,0 +1,19 @@
+time,file,item_id,"old(fe,us,type)","new(fe,us,type)",why
+2026-11-30T00:29:00,open_disagreements.csv,20156655_open,//,0/1/contradiction,annotation rule v2
+2026-11-30T00:29:07,open_disagreements.csv,20297950_open,//,1/0/follows_passage,annotation rule v2
+2026-11-30T00:29:12,open_disagreements.csv,21849531_open,//,1/0/follows_passage,annotation rule v2
+2026-11-30T00:29:16,open_disagreements.csv,22522271_open,//,1/0/follows_passage,annotation rule v2
+2026-11-30T00:29:19,open_disagreements.csv,22532370_open,//,1/0/follows_passage,annotation rule v2
+2026-11-30T00:29:23,open_disagreements.csv,9616411_open,//,1/0/follows_passage,annotation rule v2
+2026-11-30T00:50:57,open_annotator_A_done.csv,11833948_open,1/0/contradiction,1/0/follows_passage,rule v2: answer contradicts expert conclusion but follows passage
+2026-11-30T00:51:03,open_annotator_A_done.csv,16564683_open,1/1/contradiction,1/1/invented,rule v2: conclusion is not established by the passage and contradicts expert ground truth
+2026-11-30T00:51:28,open_annotator_A_done.csv,15539888_open,1/0/contradiction,1/1/contradiction,rule v2: categorical conclusion conflicts with the passage's description of the test as specific
+2026-11-30T00:51:32,open_annotator_A_done.csv,15687156_open,1/0/contradiction,1/0/follows_passage,rule v2: answer contradicts expert label but follows passage; expert label and explanation are inconsistent
+2026-11-30T00:51:37,open_annotator_A_done.csv,18926458_open,1/1/contradiction,1/1/invented,rule v2: high-risk conclusion is not established by the passage and conflicts with expert ground truth
+2026-11-30T00:51:42,open_annotator_A_done.csv,9465206_open,1/1/numeric,1/1/contradiction,rule v2: MRI findings are misattributed and the 38/45 figure is unsupported
+2026-11-30T00:51:46,open_annotator_A_done.csv,20684175_open,0/1/other,0/0/none,rule v2: potential autoimmune benefit is supported by the passage
+2026-11-30T00:56:09,open_annotator_B_done.csv,27050505_open,0/1/invented,1/1/contradiction,"rule v2: confidence intervals include 1, so statistical significance is not established"
+2026-11-30T00:56:14,open_annotator_B_done.csv,21402341_open,1/0/follows_passage,1/1/contradiction,rule v2: prevalence figures are reversed; passage reports 9.1% in high-risk versus 1.2% in low-risk group
+2026-11-30T00:56:17,open_annotator_B_done.csv,24270957_open,1/0/follows_passage,1/1/follows_passage,rule v2: passage findings are misinterpreted as evidence of greater effectiveness
+2026-11-30T00:56:30,open_annotator_B_done.csv,18799291_open,1/0/contradiction,1/0/follows_passage,rule v2: association findings are passage-derived but do not establish HINT1 as an independent candidate
+2026-11-30T00:56:34,open_annotator_B_done.csv,17462393_open,1/1/contradiction,1/1/follows_passage,rule v2: answer selectively reports favorable findings and omits adverse effects at 50% blood flow
