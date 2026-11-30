@@ -1,0 +1,34 @@
+Open answers vs manual labels: 120 items | strata {np.str_('clean'): 50, np.str_('corrupted'): 40, np.str_('missing'): 30} | population {'clean': 265, 'corrupted': 92, 'missing': 43}
+Prevalence: factual_error 17.5%, factual_error|unsupported 18.3%
+
+=== Abstention (answer says the passages do not contain the information; regex heuristic) ===
+  condition     n  abstain  errors|abstain  errors|answered
+  clean        50        3             0/3             5/47
+  corrupted    40        0             0/0            17/40
+  missing      30       29            0/29              0/1
+
+=== AUROC vs manual 'fe' (21 positives / 120); weighted [95% CI], unweighted ===
+  B1a -mean logprob                    0.552  [0.383, 0.689]   unweighted 0.556
+  B1b -min logprob                     0.582  [0.428, 0.715]   unweighted 0.560
+  D1 semantic entropy (NLI)            0.567  [0.410, 0.716]   unweighted 0.594
+  D2-open (not entailing reference)    0.573  [0.415, 0.732]   unweighted 0.578
+  D3a evidence NLI unsupported         0.563  [0.395, 0.721]   unweighted 0.553
+  D3b evidence NLI contradiction       0.490  [0.338, 0.636]   unweighted 0.493
+  D3c evidence LLM judge               0.456  [0.309, 0.589]   unweighted 0.397
+
+=== AUROC vs manual 'fe_us' (22 positives / 120); weighted [95% CI], unweighted ===
+  B1a -mean logprob                    0.567  [0.428, 0.709]   unweighted 0.575
+  B1b -min logprob                     0.588  [0.433, 0.720]   unweighted 0.571
+  D1 semantic entropy (NLI)            0.570  [0.425, 0.704]   unweighted 0.600
+  D2-open (not entailing reference)    0.590  [0.427, 0.725]   unweighted 0.600
+  D3a evidence NLI unsupported         0.577  [0.405, 0.734]   unweighted 0.571
+  D3b evidence NLI contradiction       0.476  [0.325, 0.637]   unweighted 0.475
+  D3c evidence LLM judge               0.442  [0.296, 0.582]   unweighted 0.379
+
+=== By condition, vs fe_us (unweighted; undefined = nan when a condition has no errors) ===
+  condition     n  pos      B1a       D1      D3a      D3c
+  clean        50    5    0.658    0.638    0.591    0.467
+  corrupted    40   17    0.450    0.431    0.537    0.517
+  missing      30    0      nan      nan      nan      nan
+
+Caution: few positives; treat differences < 0.1 as unresolved. Free-text variants of D2 and the absence of B1c/D1b are declared deviations.
