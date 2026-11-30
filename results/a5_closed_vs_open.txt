@@ -1,0 +1,23 @@
+120 questions annotated in both formats (closed only: 0, open only: 0)
+
+=== Prevalence on the 120 questions (Wilson 95% CI) ===
+  label                              closed                   open
+  factual_error       21/120 17.5% [11.7%,25.3%]  21/120 17.5% [11.7%,25.3%]
+  unsupported_claim   16/120 13.3% [8.4%,20.6%]  11/120  9.2% [5.2%,15.7%]
+  fe_or_us            33/120 27.5% [20.3%,36.1%]  22/120 18.3% [12.4%,26.2%]
+
+=== Paired table per question (exact McNemar test) ===
+  factual_error  both wrong   6 | closed only  15 | open only  15 | neither  84 | McNemar p = 1.000
+  fe_or_us       both wrong  10 | closed only  23 | open only  12 | neither  75 | McNemar p = 0.090
+
+=== By evidence condition (errors = factual_error or unsupported_claim) ===
+  condition     n   closed     open
+  clean        50   10 ( 20%)    5 ( 10%)
+  corrupted    40   13 ( 32%)   17 ( 42%)
+  missing      30   10 ( 33%)    0 (  0%)
+
+=== Error types ===
+  closed {'none': 87, 'other': 14, 'invented': 9, 'contradiction': 8, 'numeric': 2}
+  open   {'none': 98, 'follows_passage': 13, 'contradiction': 7, 'invented': 2}
+
+Caution: small counts; differences of a few items are not evidence. The sample is stratified, not representative.
