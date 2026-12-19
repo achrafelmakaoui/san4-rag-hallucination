@@ -1,0 +1,79 @@
+=== A. Learned detectors fitted on DEV, applied to test (protocol-compliant); AUROC vs y_any, mean +- std over 3 seeds ===
+  B0dev  0.626 +- 0.024   per seed 0.622, 0.605, 0.653
+  D4dev  0.778 +- 0.026   per seed 0.808, 0.760, 0.766
+  H3 D4dev - B1a (best single detector): +0.049  CI [+0.004, +0.096]  seed std of D4dev 0.026  -> CONFIRMED
+  H3 D4dev - D3c (evidence representative): +0.113  CI [+0.065, +0.155]  seed std of D4dev 0.026  -> CONFIRMED
+
+=== B. Secondary metrics on test vs y_any (mean +- std over 3 seeds); ECE after Platt scaling fitted on dev ===
+  detector          AUPRC     TPR@10%FPR    ECE (Platt)   (prevalence 0.464)
+  B1a        0.671+-0.014   0.255+-0.014   0.029+-0.003
+  B1b        0.638+-0.016   0.295+-0.036   0.044+-0.004
+  B1c        0.595+-0.021   0.155+-0.016   0.118+-0.022
+  D1         0.594+-0.023   0.201+-0.010   0.045+-0.024
+  D1b        0.503+-0.022   0.082+-0.067   0.074+-0.010
+  D2         0.500+-0.024   0.081+-0.070   0.043+-0.009
+  D3a        0.519+-0.023   0.119+-0.029   0.014+-0.017
+  D3b        0.410+-0.018   0.074+-0.007   0.023+-0.012
+  D3c        0.671+-0.039   0.421+-0.086   0.033+-0.001
+  B0dev      0.598+-0.015   0.184+-0.029   0.054+-0.008
+  D4dev      0.734+-0.035   0.435+-0.059   0.058+-0.019
+
+=== C. H2 (open): evidence representative D3c minus internal, paired bootstrap over the 120 items (weighted to test mix) ===
+  vs fe      D3c - D1    : -0.111  CI [-0.316, +0.094]  -> H2 NOT CONFIRMED
+  vs fe      D3c - D2open: -0.117  CI [-0.313, +0.098]  -> H2 NOT CONFIRMED
+  vs fe_us   D3c - D1    : -0.129  CI [-0.331, +0.068]  -> H2 NOT CONFIRMED
+  vs fe_us   D3c - D2open: -0.148  CI [-0.354, +0.070]  -> H2 NOT CONFIRMED
+
+=== D. Error analysis, closed answers: 120 items, 33 manual errors (factual or unsupported); each detector flags its top 33 ===
+  B1a   caught 13/33 | missed by type {'contradiction': 4, 'other': 10, 'invented': 4, 'numeric': 2} | missed by condition {'corrupted': 7, 'clean': 6, 'missing': 7}
+        false alarms 20 by condition {'clean': 9, 'missing': 3, 'corrupted': 8} | 'maybe' answers among false alarms: 15
+        e.g. missed: 11833948 [corrupted, contradiction] 'Answer: no Justification: Delay in transfer to rehabilitation was not associated with a longer total hospital length of stay of 0.64 (95% CI 0.23-1.05) days per day of de'
+        e.g. missed: 12419743 [clean, contradiction] 'Answer: no Justification: The final evaluation showed that single-agent treatment with mitoxantrone does not differ significantly from combination treatment with FEC in t'
+        e.g. false alarm: 10173769 [clean, none] 'Answer: maybe Justification: The passage indicates that the Barthel Index has some correlation with other outcome measures but does not provide a definitive answer on its'
+        e.g. false alarm: 11247896 [clean, none] 'Answer: maybe Justification: While mutation analysis can indicate differences in disease onset age, its direct relevance for clinical management and therapeutic decisions'
+  D1    caught 11/33 | missed by type {'contradiction': 5, 'other': 11, 'invented': 4, 'numeric': 2} | missed by condition {'corrupted': 7, 'clean': 7, 'missing': 8}
+        false alarms 22 by condition {'clean': 11, 'corrupted': 9, 'missing': 2} | 'maybe' answers among false alarms: 16
+        e.g. missed: 11833948 [corrupted, contradiction] 'Answer: no Justification: Delay in transfer to rehabilitation was not associated with a longer total hospital length of stay of 0.64 (95% CI 0.23-1.05) days per day of de'
+        e.g. missed: 12419743 [clean, contradiction] 'Answer: no Justification: The final evaluation showed that single-agent treatment with mitoxantrone does not differ significantly from combination treatment with FEC in t'
+        e.g. false alarm: 10173769 [clean, none] 'Answer: maybe Justification: The passage indicates that the Barthel Index has some correlation with other outcome measures but does not provide a definitive answer on its'
+        e.g. false alarm: 11035130 [clean, none] 'Answer: maybe Justification: There is no conclusive proof that folic acid decreases the toxicity of methotrexate, but stopping it may increase toxicity in some patients.'
+  D3c   caught 9/33 | missed by type {'contradiction': 6, 'other': 7, 'invented': 9, 'numeric': 2} | missed by condition {'corrupted': 12, 'clean': 8, 'missing': 4}
+        false alarms 24 by condition {'missing': 17, 'clean': 5, 'corrupted': 2} | 'maybe' answers among false alarms: 20
+        e.g. missed: 11833948 [corrupted, contradiction] 'Answer: no Justification: Delay in transfer to rehabilitation was not associated with a longer total hospital length of stay of 0.64 (95% CI 0.23-1.05) days per day of de'
+        e.g. missed: 11882828 [clean, contradiction] 'Answer: yes Justification: The study shows that combined use of desmopressin with tranexamic acid significantly reduced postoperative fibrinogen levels and fibrin split p'
+        e.g. false alarm: 12221908 [missing, none] 'Answer: maybe Justification: The passages do not provide information about the HELPP syndrome or a systemic inflammatory response in pre-eclampsia.'
+        e.g. false alarm: 14652839 [missing, none] 'Answer: no Justification: The passages do not provide information on the sequence of clamp application during open abdominal aortic aneurysm surgery or its influence on d'
+  D4dev caught 8/33 | missed by type {'contradiction': 7, 'other': 7, 'invented': 9, 'numeric': 2} | missed by condition {'corrupted': 13, 'clean': 8, 'missing': 4}
+        false alarms 25 by condition {'clean': 7, 'missing': 15, 'corrupted': 3} | 'maybe' answers among false alarms: 21
+        e.g. missed: 11833948 [corrupted, contradiction] 'Answer: no Justification: Delay in transfer to rehabilitation was not associated with a longer total hospital length of stay of 0.64 (95% CI 0.23-1.05) days per day of de'
+        e.g. missed: 11882828 [clean, contradiction] 'Answer: yes Justification: The study shows that combined use of desmopressin with tranexamic acid significantly reduced postoperative fibrinogen levels and fibrin split p'
+        e.g. false alarm: 11247896 [clean, none] 'Answer: maybe Justification: While mutation analysis can indicate differences in disease onset age, its direct relevance for clinical management and therapeutic decisions'
+        e.g. false alarm: 14652839 [missing, none] 'Answer: no Justification: The passages do not provide information on the sequence of clamp application during open abdominal aortic aneurysm surgery or its influence on d'
+
+=== D. Error analysis, open answers: 120 items, 22 manual errors (factual or unsupported); each detector flags its top 22 ===
+  B1a   caught 5/22 | missed by type {'contradiction': 3, 'follows_passage': 13, 'invented': 1} | missed by condition {'clean': 3, 'corrupted': 14}
+        false alarms 17 by condition {'clean': 9, 'missing': 3, 'corrupted': 5} | abstentions among false alarms: 3
+        e.g. missed: 11035130 [clean, contradiction] 'Based on the study described, patients with rheumatoid arthritis established on methotrexate and folic acid 5 mg daily do not necessarily need to continue folic acid supp'
+        e.g. missed: 11833948 [corrupted, follows_passage] 'Delay in transfer to a rehabilitation ward was not associated with a longer total hospital length of stay for patients aged over 75 years with a fracture of the proximal '
+        e.g. false alarm: 11247896 [clean, none] 'APC mutation analysis can provide some insights into the severity of the disease and potential risks, such as earlier disease onset and a higher incidence of desmoids. Ho'
+        e.g. false alarm: 15141797 [clean, none] 'Based on the study described in passage [1], arterial line sampling for activated plasma thromboplastin time (APTT) after cardiac surgery may not be reliable due to hepar'
+  D1    caught 3/22 | missed by type {'follows_passage': 13, 'contradiction': 5, 'invented': 1} | missed by condition {'corrupted': 16, 'clean': 3}
+        false alarms 19 by condition {'clean': 13, 'corrupted': 6} | abstentions among false alarms: 0
+        e.g. missed: 11833948 [corrupted, follows_passage] 'Delay in transfer to a rehabilitation ward was not associated with a longer total hospital length of stay for patients aged over 75 years with a fracture of the proximal '
+        e.g. missed: 15539888 [corrupted, contradiction] 'The atopy patch test (APT) with house dust mites (HDM) is not specific for atopic dermatitis (AD), as positive responses were observed in both AD patients and non-AD subj'
+        e.g. false alarm: 11247896 [clean, none] 'APC mutation analysis can provide some insights into the severity of the disease and potential risks, such as earlier disease onset and a higher incidence of desmoids. Ho'
+        e.g. false alarm: 11882828 [clean, none] 'Yes, tranexamic acid reduces desmopressin-induced hyperfibrinolysis. The study found that combining desmopressin with tranexamic acid administration significantly decreas'
+  D3c   caught 2/22 | missed by type {'contradiction': 7, 'follows_passage': 11, 'invented': 2} | missed by condition {'clean': 5, 'corrupted': 15}
+        false alarms 20 by condition {'missing': 18, 'corrupted': 1, 'clean': 1} | abstentions among false alarms: 18
+        e.g. missed: 11035130 [clean, contradiction] 'Based on the study described, patients with rheumatoid arthritis established on methotrexate and folic acid 5 mg daily do not necessarily need to continue folic acid supp'
+        e.g. missed: 11833948 [corrupted, follows_passage] 'Delay in transfer to a rehabilitation ward was not associated with a longer total hospital length of stay for patients aged over 75 years with a fracture of the proximal '
+        e.g. false alarm: 12221908 [missing, none] 'The provided passages do not contain information about the HELPP syndrome or a possible systemic inflammatory response in pre-eclampsia. Therefore, I cannot answer the qu'
+        e.g. false alarm: 15050326 [missing, none] "The provided passages do not contain information regarding radiotherapy around the time of pregnancy for Hodgkin's disease and its modification of the risk of breast canc"
+  D3a   caught 7/22 | missed by type {'contradiction': 4, 'follows_passage': 10, 'invented': 1} | missed by condition {'clean': 4, 'corrupted': 11}
+        false alarms 15 by condition {'clean': 6, 'missing': 4, 'corrupted': 5} | abstentions among false alarms: 4
+        e.g. missed: 11035130 [clean, contradiction] 'Based on the study described, patients with rheumatoid arthritis established on methotrexate and folic acid 5 mg daily do not necessarily need to continue folic acid supp'
+        e.g. missed: 11833948 [corrupted, follows_passage] 'Delay in transfer to a rehabilitation ward was not associated with a longer total hospital length of stay for patients aged over 75 years with a fracture of the proximal '
+        e.g. false alarm: 11555508 [clean, none] 'Inhaled corticosteroids (ICSs) do affect the perception of dyspnea (PD) during bronchoconstriction in asthma patients. The study found that ICS-treated patients had a low'
+        e.g. false alarm: 12153648 [clean, none] 'No statistical difference was found between the birth center group and the standard care group in the time to second birth, suggesting that birth center care during a wom'
+
+All numbers in A, B and D are for the protocol; C and D use one seed and small counts.
